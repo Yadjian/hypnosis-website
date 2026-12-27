@@ -31,6 +31,8 @@
 
   <meta name="theme-color" content="#f7f1e5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/belleza-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/crimson-text-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -88,7 +90,19 @@
 
   <header class="site-header">
     <a class="mark" href="#top" aria-label="Harmonie, home">
-      <svg class="lotus" aria-hidden="true"><use href="#lotus"/></svg>
+      <svg class="logo" viewBox="40 25 1440 450" aria-hidden="true">
+        <g fill="#7f876f">
+          <path d="M50 382C110 345 180 330 290 332C420 338 520 410 630 406C680 430 740 438 790 432C830 427 860 412 905 400C850 430 790 463 690 463C540 460 430 350 230 347C160 345 110 360 50 382Z"/>
+          <path d="M885 410C960 360 1050 308 1190 308C1310 308 1400 345 1462 382C1380 350 1290 345 1210 350C1100 360 1020 425 885 420Z"/>
+          <path fill="#b3b79f" d="M380 315C480 315 560 350 634 405L610 410C540 365 470 325 380 315Z"/>
+          <path fill="#b3b79f" d="M925 402C1000 385 1060 345 1130 332C1070 355 1010 398 925 402Z"/>
+        </g>
+        <g fill="#ae8bc1">
+          <path d="M773 38C715 90 678 160 678 235C678 310 715 365 757 393C722 350 700 300 700 235C700 175 730 125 773 82C816 125 846 175 846 235C846 300 836 350 800 393C831 365 868 310 868 235C868 160 831 90 773 38Z"/>
+          <path d="M525 133C515 290 600 400 745 393C640 378 552 300 556 165C650 170 735 220 767 342C765 215 660 125 525 133Z"/>
+          <path d="M1021 133C1031 290 946 400 801 393C906 378 994 300 990 165C896 170 811 220 779 342C781 215 886 125 1021 133Z"/>
+        </g>
+      </svg>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -106,8 +120,12 @@
            alt="Olive trees in a sunlit meadow at dawn, with misty Provençal hills on the horizon"
            loading="eager" fetchpriority="high">
       <div class="hero-text">
-        <h1 id="hero-title"><span class="brand">HARMONIE –</span> <span class="discipline">Cognitive Behavioural Hypnotherapy</span></h1>
-        <div class="rule" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div>
+        <h1 id="hero-title">
+          <span class="brand">HARMONIE</span>
+          <span class="visually-hidden">–</span>
+          <span class="rule" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></span>
+          <span class="discipline">Cognitive Behavioural Hypnotherapy</span>
+        </h1>
         <p class="tagline">[TAGLINE TO ADD]</p>
       </div>
     </section>
