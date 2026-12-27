@@ -370,11 +370,10 @@ p { text-wrap: pretty; }
   font: 500 1.35rem/1.4 var(--serif);
   text-decoration: none;
   white-space: nowrap;
-  transition: box-shadow .2s, transform .2s;
+  transition: background-color .2s, transform .2s;
 }
 .button svg { width: 1.4rem; height: 1.4rem; color: #cdb3de; }
-/* Same hover as the service cards */
-.button:hover { box-shadow: 0 0 0 3px var(--cream), 0 0 0 4.5px var(--lavender); }
+.button:hover { background: var(--ink); }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 2.75rem var(--gutter); text-align: center; }
