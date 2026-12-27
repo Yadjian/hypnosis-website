@@ -104,6 +104,7 @@
         <path d="M32 31c-6-2-11-2-16-1 5 17 21 28 44 28"/>
       </g>
     </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5zM3 6.5l9 7 9-7"/></symbol>
     <symbol id="icon-calm" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 18c3-9 6-9 9 0s6 9 9 0 5-6 8-2 6 2 12 2M6 33c6-4 12-4 18 0s12 4 18 0"/></symbol>
     <symbol id="icon-sunrise" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 36h36M13 36a11 11 0 0 1 22 0M24 12v7M8.5 20l4.5 4.5M39.5 20l-4.5 4.5"/></symbol>
     <symbol id="icon-storm" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 31a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18M25 23l-6 9h8l-5 9"/></symbol>
@@ -121,6 +122,8 @@
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="#top" aria-current="true">Accueil</a></li>
+        <li class="wide-only"><a href="#hypnotherapy">Hypnothérapie</a></li>
+        <li class="wide-only"><a href="#help">Services</a></li>
         <li><a href="#approach">Mon approche</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -180,7 +183,7 @@
       </div>
     </section>
 
-    <section class="band understanding" aria-labelledby="cbh-title">
+    <section class="band understanding" id="hypnotherapy" aria-labelledby="cbh-title">
       <div class="wrap">
         <h2 id="cbh-title">Comprendre l'hypnothérapie cognitive et comportementale</h2>
         <div class="split photo-first">
@@ -197,7 +200,7 @@
       </div>
     </section>
 
-    <section class="band help" aria-labelledby="help-title">
+    <section class="band help" id="help" aria-labelledby="help-title">
       <div class="wrap">
         <div class="split">
           <div class="copy">
@@ -246,9 +249,11 @@
         <p>Un changement commence souvent par une simple conversation.</p>
         <p>Si vous souhaitez en savoir plus sur l'hypnothérapie cognitive et comportementale, ou voir si cette approche pourrait vous convenir, c'est avec plaisir que j'échangerai avec vous.</p>
         <p>N'hésitez pas à me contacter pour toute question ou pour convenir d'un premier échange.</p>
-        <p>Parfois, le premier pas consiste simplement à prendre contact.</p>
-        <!-- TODO: create contact.html (form page) -->
-        <a class="button" href="contact.html">Me contacter</a>
+        <div class="invite">
+          <p>Parfois, le premier pas consiste simplement à prendre contact.</p>
+          <!-- TODO: create contact.html (form page) -->
+          <a class="button" href="contact.html"><svg aria-hidden="true"><use href="#icon-mail"/></svg>Me contacter</a>
+        </div>
       </div>
     </section>
 

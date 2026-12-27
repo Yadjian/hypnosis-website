@@ -1,6 +1,5 @@
 // Moves the menu pill to the section currently on screen.
 const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
-const targets = links.map((link) => document.querySelector(link.hash));
 
 function setCurrent(active) {
   links.forEach((link) => {
@@ -12,18 +11,21 @@ function setCurrent(active) {
 function updateMenu() {
   // A section becomes current once its top passes 40% of the window height
   const line = window.innerHeight * 0.4;
-  let current = 0;
-  targets.forEach((target, i) => {
-    if (target.getBoundingClientRect().top <= line) current = i;
+  // (links hidden on small screens are ignored)
+  const visible = links.filter((link) => link.offsetParent !== null);
+  let current = visible[0];
+  visible.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section.getBoundingClientRect().top <= line) current = link;
   });
 
   // At the very bottom of the page, the last section is always current
   const page = document.documentElement;
   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) {
-    current = links.length - 1;
+    current = visible[visible.length - 1];
   }
 
-  setCurrent(links[current]);
+  setCurrent(current);
 }
 
 // After a click, the pill goes straight to the chosen link and stays there
