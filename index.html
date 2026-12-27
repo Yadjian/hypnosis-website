@@ -9,11 +9,15 @@
   <meta name="robots" content="index, follow">
   <!-- TODO: replace https://www.example.com everywhere in this file with the real domain -->
   <link rel="canonical" href="https://www.example.com/">
+  <link rel="alternate" hreflang="en" href="https://www.example.com/">
+  <link rel="alternate" hreflang="fr" href="https://www.example.com/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://www.example.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Harmonie">
   <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:url" content="https://www.example.com/">
   <meta property="og:title" content="HARMONIE – Cognitive Behavioural Hypnotherapy">
   <meta property="og:description" content="A welcoming space to pause, reflect and focus on yourself. Your journey towards positive change starts here.">
@@ -36,6 +40,7 @@
   <link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 
   <!-- TODO: replace every [… TO ADD] value below before going live -->
   <script type="application/ld+json">
@@ -106,11 +111,29 @@
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#top" aria-current="page">Home</a></li>
+        <li><a href="#top" aria-current="true">Home</a></li>
         <li><a href="#approach">About Me</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="languages" role="group" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">
+        <svg viewBox="0 0 60 40" aria-hidden="true">
+          <path fill="#012169" d="M0 0h60v40H0z"/>
+          <path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/>
+          <path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/>
+          <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+          <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>
+        </svg>
+      </a>
+      <a href="fr/index.html" lang="fr" hreflang="fr" aria-label="Français" title="Français">
+        <svg viewBox="0 0 60 40" aria-hidden="true">
+          <path fill="#fff" d="M0 0h60v40H0z"/>
+          <path fill="#0055a4" d="M0 0h20v40H0z"/>
+          <path fill="#ef4135" d="M40 0h20v40H40z"/>
+        </svg>
+      </a>
+    </div>
   </header>
 
   <main id="main">
@@ -131,28 +154,29 @@
     </section>
 
     <section class="band welcome" aria-labelledby="welcome-title">
-      <div class="wrap split">
-        <div class="copy">
+      <div class="wrap welcome-grid">
+        <div class="welcome-card">
           <h2 id="welcome-title">Welcome to Harmonie</h2>
           <p class="lead">Find your balance. Create positive change.</p>
+          <div class="rule" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div>
+          <p class="motto"><span>A calmer mind.</span> <span>A more balanced life.</span> <span>A positive way forward.</span></p>
+        </div>
+        <div class="copy">
           <p>Welcome to Harmonie, a space where you can take a step back, understand yourself better and begin making positive changes.</p>
           <p>Whether you are looking to overcome a fear, break an unwanted habit, manage anxiety or simply feel more in control, Cognitive Behavioural Hypnotherapy can help you move towards lasting change.</p>
           <p>Through Cognitive Behavioural Hypnotherapy, I aim to help you understand the connection between your thoughts, feelings and behaviours, and discover new ways of approaching life's challenges.</p>
           <p>A welcoming space to pause, reflect and focus on yourself.</p>
           <p>Your journey towards positive change starts here.</p>
         </div>
-        <img class="photo" src="assets/Image2.png" width="640" height="427" loading="lazy" decoding="async"
-             alt="Cream armchair with a sage green cushion beside a window, with olive branches and a lit candle on a wooden table">
       </div>
-      <p class="wrap motto">A calmer mind. A more balanced life. A positive way forward.</p>
     </section>
 
     <section class="band understanding" aria-labelledby="cbh-title">
       <div class="wrap">
         <h2 id="cbh-title">Understanding Cognitive Behavioural Hypnotherapy</h2>
         <div class="split photo-first">
-          <img class="photo" src="assets/Image3.jpg" width="640" height="427" loading="lazy" decoding="async"
-               alt="Sunlight shining through the branches and silvery leaves of an old olive tree">
+          <img class="photo" src="assets/Image2.png" width="640" height="427" loading="lazy" decoding="async"
+               alt="Cream armchair with a sage green cushion beside a window, with olive branches and a lit candle on a wooden table">
           <div class="copy">
             <p>Cognitive Behavioural Hypnotherapy (CBH) combines the principles of cognitive behavioural therapy with hypnosis.</p>
             <p>It explores the relationship between our thoughts, feelings and behaviours, helping us understand how they influence the way we experience everyday life.</p>
@@ -172,8 +196,8 @@
             <p>We all experience moments when we feel stuck, overwhelmed or ready for a change.</p>
             <p>Cognitive Behavioural Hypnotherapy offers an opportunity to look at the challenges you are facing and develop new ways of thinking and responding.</p>
           </div>
-          <img class="photo" src="assets/Image4.png" width="640" height="427" loading="lazy" decoding="async"
-               alt="Two sage green armchairs around a table with a vase of lavender, by a window overlooking a hilltop village">
+          <img class="photo" src="assets/Image3.jpg" width="640" height="427" loading="lazy" decoding="async"
+               alt="Sunlight shining through the branches and silvery leaves of an old olive tree">
         </div>
         <h3>You may wish to work on:</h3>
         <ul class="topics">
@@ -190,20 +214,24 @@
       </div>
     </section>
 
-    <section class="approach" id="approach" aria-labelledby="approach-title">
-      <img class="approach-photo" src="assets/Image5.jpg" width="2500" height="1800" loading="lazy" decoding="async"
-           alt="Quiet country lane beneath arching green trees, leading towards soft morning light">
-      <div class="panel">
-        <h2 id="approach-title">A personalised approach</h2>
-        <p>I believe that everyone deserves to feel listened to, understood and supported.</p>
-        <p>My approach is warm, compassionate and individual. I take the time to understand your needs, your experiences and what you would like to achieve.</p>
-        <p>Together, we work at your pace, exploring practical ways to create positive and meaningful changes.</p>
-        <p>Your journey is personal, and so is the support I offer.</p>
+    <section class="band approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap split photo-first">
+        <img class="photo" src="assets/Image4.png" width="640" height="427" loading="lazy" decoding="async"
+             alt="Two sage green armchairs around a table with a vase of lavender, by a window overlooking a hilltop village">
+        <div class="copy">
+          <h2 id="approach-title">A personalised approach</h2>
+          <p>I believe that everyone deserves to feel listened to, understood and supported.</p>
+          <p>My approach is warm, compassionate and individual. I take the time to understand your needs, your experiences and what you would like to achieve.</p>
+          <p>Together, we work at your pace, exploring practical ways to create positive and meaningful changes.</p>
+          <p>Your journey is personal, and so is the support I offer.</p>
+        </div>
       </div>
     </section>
 
-    <section class="band contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap narrow">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <img class="contact-photo" src="assets/Image5.jpg" width="2500" height="1800" loading="lazy" decoding="async"
+           alt="Quiet country lane beneath arching green trees, leading towards soft morning light">
+      <div class="panel">
         <h2 id="contact-title">Get in touch</h2>
         <h3 class="lead">Ready to take the first step?</h3>
         <p>Making a change often begins with a simple conversation.</p>

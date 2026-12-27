@@ -137,6 +137,7 @@ p { text-wrap: pretty; }
   background: var(--cream);
 }
 
+.mark { margin-right: auto; } /* keeps the menu and flags together on the right */
 .logo { display: block; width: 11.5rem; height: auto; }
 
 .site-header ul {
@@ -152,6 +153,7 @@ p { text-wrap: pretty; }
   display: block;
   padding: .45rem clamp(.6rem, 1.5vw, 1.25rem);
   border-radius: 2rem;
+  transition: background-color .25s, color .25s;
   color: var(--ink);
   font: 500 clamp(1.1rem, 1.6vw, 1.35rem)/1.4 var(--serif);
   text-decoration: none;
@@ -159,6 +161,22 @@ p { text-wrap: pretty; }
 }
 .site-header li a:hover { background: var(--ivory); }
 .site-header li a[aria-current] { background: var(--olive); color: var(--cream); }
+
+/* Languages: the active flag is in full colour with a fine line below it */
+.languages { display: flex; align-items: center; margin-left: clamp(0rem, 1.5vw, 1.5rem); }
+.languages a { padding: .5rem .7rem; opacity: .5; transition: opacity .25s; }
+.languages a + a { border-left: 1px solid var(--beige); }
+.languages a:last-child { padding-right: 0; }
+.languages a:hover, .languages a:focus-visible, .languages a[aria-current] { opacity: 1; }
+.languages svg { display: block; width: 1.65rem; height: 1.1rem; border-radius: 2px; }
+.languages a::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: .3rem;
+  border-radius: 1px;
+}
+.languages a[aria-current]::after { background: var(--olive); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -216,10 +234,15 @@ p { text-wrap: pretty; }
   font: italic 400 clamp(1.25rem, 2.6vw, 2.3rem)/1.3 var(--title-serif);
 }
 
+/* The French wording is longer */
+.nowrap { white-space: nowrap; }
+:lang(fr) h2 { font-size: clamp(2rem, 3.1vw, 2.85rem); }
+:lang(fr) .welcome-card h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
+:lang(fr) .discipline { font-size: clamp(1.1rem, 3.1vw, 2.8rem); }
+
 /* ---------- Shared section layout ---------- */
 .band { padding: var(--section) var(--gutter); }
 .wrap { max-width: 75rem; margin-inline: auto; }
-.narrow { max-width: 42rem; }
 
 .split {
   display: grid;
@@ -234,12 +257,26 @@ p { text-wrap: pretty; }
 .lead { font: italic 500 clamp(1.45rem, 2.2vw, 1.8rem)/1.35 var(--serif); }
 
 /* ---------- Welcome ---------- */
-.motto {
-  margin-top: clamp(3rem, 6vw, 5rem);
-  font: italic 500 clamp(1.7rem, 3.3vw, 2.6rem)/1.3 var(--serif);
-  text-align: center;
-  text-wrap: balance;
+.welcome { padding-block: clamp(3rem, 6vw, 5.5rem); }
+.welcome-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); }
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.25rem, 4vw, 3.25rem) clamp(1.5rem, 3.5vw, 3.25rem);
+  border-radius: 4px;
+  background: var(--olive);
+  color: var(--cream);
 }
+.welcome-card .lead { margin-top: .75rem; text-wrap: balance; }
+.welcome-card h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
+.welcome-card .rule { display: flex; align-items: center; gap: 1rem; margin: clamp(1.5rem, 3vw, 2.5rem) 0; }
+.welcome-card .rule::before, .welcome-card .rule::after { background: var(--sage); }
+.welcome-card .lotus { color: #cdb3de; } /* lavender, lightened for the olive background */
+.motto { font: italic 500 clamp(1.7rem, 2.9vw, 2.4rem)/1.35 var(--serif); }
+.motto span { display: block; }
+.welcome .copy { align-self: center; }
+.welcome .copy p { font-size: clamp(1.0625rem, 1.35vw, 1.2rem); }
 
 /* ---------- Understanding ---------- */
 .understanding { background: var(--ivory); }
@@ -259,7 +296,10 @@ p { text-wrap: pretty; }
 .closing { max-width: 42rem; margin-top: 2.25rem; }
 
 /* ---------- Approach ---------- */
-.approach-photo {
+.approach { background: var(--ivory); }
+
+/* ---------- Contact ---------- */
+.contact-photo {
   width: 100%;
   height: clamp(18rem, 70vw, 30rem);
   object-fit: cover;
@@ -274,22 +314,17 @@ p { text-wrap: pretty; }
 }
 .panel > * + * { margin-top: 1.15rem; }
 
-/* ---------- Contact ---------- */
-.contact { background: var(--olive); color: var(--cream); text-align: center; }
-.contact .narrow > * + * { margin-top: 1.15rem; }
-.contact :focus-visible { outline-color: var(--cream); }
-
 .button {
   display: inline-block;
   padding: .85rem 2.5rem;
   border-radius: 2rem;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--olive);
+  color: var(--cream);
   font: 500 1.35rem/1.4 var(--serif);
   text-decoration: none;
 }
-.contact .narrow > .button { margin-top: 2.25rem; }
-.button:hover { background: var(--beige); }
+.panel > .button { margin-top: 2rem; }
+.button:hover { background: var(--ink); }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 2.75rem var(--gutter); text-align: center; }
@@ -303,28 +338,55 @@ p { text-wrap: pretty; }
 
 @media (min-width: 56rem) {
   .split { grid-template-columns: 1fr 1fr; }
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
 
-  .approach { position: relative; display: grid; align-items: center; }
-  .approach > * { grid-area: 1 / 1; }
-  .approach-photo { height: 100%; min-height: 48rem; object-position: 50% 100%; }
-  .panel {
-    width: 30rem;
-    margin: 4rem 0 4rem max(var(--gutter), calc((100vw - 75rem) / 2));
+  /* Fills the screen below the menu, so the "About Me" link shows this section alone */
+  .approach {
+    display: grid;
+    align-items: center;
+    min-height: min(100vh - var(--header-h), 60rem);
+    min-height: min(100svh - var(--header-h), 60rem);
   }
+  .approach .wrap { width: 100%; }
+
+  /* Photo full width, panel laid over it on the left.
+     Sized so the whole panel, button included, fits below the menu. */
+  .contact {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(100vh - var(--header-h), 60rem);
+    min-height: min(100svh - var(--header-h), 60rem);
+  }
+  .contact-photo { position: absolute; inset: 0; height: 100%; object-position: 50% 100%; }
+  .panel {
+    width: 36rem;
+    margin: clamp(1rem, 3vh, 4rem) 0 clamp(1rem, 3vh, 4rem) max(var(--gutter), calc((100vw - 75rem) / 2));
+    padding: clamp(1.5rem, 4vh, 3.25rem) clamp(2rem, 3.5vw, 3.25rem);
+  }
+  .panel h2 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
+  .panel > * + * { margin-top: clamp(.6rem, 1.8vh, 1.15rem); }
+  .panel > .button { margin-top: clamp(1rem, 3vh, 2rem); }
 }
 
-@media (max-width: 30rem) {
-  /* Logo above the menu, so both stay readable */
+@media (max-width: 42rem) {
+  /* Logo above the menu, flags in the corner, so all stay readable */
   :root { --header-h: 7.25rem; }
   .site-header { flex-direction: column; justify-content: center; gap: .4rem; }
+  .mark { margin-right: 0; }
   .logo { width: 9.5rem; }
+  .languages { position: absolute; top: .6rem; right: var(--gutter); }
+  .languages a { padding-inline: .5rem; }
+  .languages svg { width: 1.4rem; height: .93rem; }
 }
 
 @media (max-width: 23rem) {
   .site-header li { padding: 0 .15rem; }
   .site-header li a { padding-inline: .45rem; font-size: 1.05rem; }
+  .logo { width: 7.5rem; }
   .brand { font-size: 2.6rem; }
   .discipline { font-size: 1.15rem; }
+  :lang(fr) .discipline { font-size: .95rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
