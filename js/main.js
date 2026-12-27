@@ -38,10 +38,12 @@ function waitForStop() {
   }, 200);
 }
 
-document.querySelectorAll('.site-header a[href^="#"]').forEach((link) => {
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  const menuLink = links.find((item) => item.hash === link.hash);
+  if (!menuLink) return;
   link.addEventListener('click', () => {
     travelling = true;
-    setCurrent(links.find((item) => item.hash === link.hash));
+    setCurrent(menuLink);
     waitForStop();
   });
 });
@@ -63,3 +65,7 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 updateMenu();
+
+// Copyright year: starts at the year written in the page, then follows the calendar.
+const year = document.querySelector('[data-year]');
+year.textContent = Math.max(Number(year.textContent), new Date().getFullYear());

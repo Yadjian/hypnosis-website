@@ -283,17 +283,44 @@ p { text-wrap: pretty; }
 .understanding h2 { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 
 /* ---------- Help ---------- */
-.help h3 { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.help h3 { margin-top: clamp(3rem, 6vw, 4.5rem); text-align: center; }
 .topics {
   display: grid;
-  column-gap: clamp(2rem, 5vw, 5rem);
-  margin-top: 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(.6rem, 1.4vw, 1.25rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--sage);
 }
-.topics li { padding: .95rem 0; border-bottom: 1px solid var(--beige); }
-.closing { max-width: 42rem; margin-top: 2.25rem; }
+.topics a {
+  display: block;
+  height: 100%;
+  padding: clamp(1.25rem, 2.4vw, 2rem) clamp(.6rem, 1.6vw, 1.5rem);
+  border-radius: 4px;
+  background: var(--ivory);
+  font: 500 clamp(1.15rem, 1.6vw, 1.4rem)/1.25 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow .2s, transform .2s;
+}
+.topics svg {
+  display: block;
+  width: clamp(2.5rem, 4vw, 3.25rem);
+  height: clamp(2.5rem, 4vw, 3.25rem);
+  margin: 0 auto .9rem;
+  color: var(--lavender);
+}
+/* Selection frame only: the card keeps its colours */
+.topics a:hover, .topics a:focus-visible { box-shadow: 0 0 0 1.5px var(--lavender); }
+.closing {
+  max-width: 46rem;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  font: italic 500 clamp(1.3rem, 2vw, 1.6rem)/1.4 var(--serif);
+  text-align: center;
+  text-wrap: balance;
+}
 
 /* ---------- Approach ---------- */
 .approach { background: var(--ivory); }
@@ -328,19 +355,20 @@ p { text-wrap: pretty; }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 2.75rem var(--gutter); text-align: center; }
-.site-footer .lotus { margin: 0 auto .75rem; }
+.site-footer .logo { width: 6.4rem; height: 2rem; margin: 0 auto .75rem; }
 .site-footer p { font: 500 1.25rem/1.4 var(--serif); text-wrap: balance; }
+.site-footer .copyright { margin-top: .6rem; color: var(--olive); font: 400 .875rem/1.5 var(--sans); }
 
 /* ---------- Larger screens ---------- */
-@media (min-width: 40rem) {
-  .topics { grid-template-columns: 1fr 1fr; }
+@media (min-width: 48rem) {
+  .topics { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (min-width: 56rem) {
   .split { grid-template-columns: 1fr 1fr; }
   .welcome-grid { grid-template-columns: 1fr 1fr; }
 
-  /* Fills the screen below the menu, so the "About Me" link shows this section alone */
+  /* Fills the screen below the menu, so its menu link shows this section alone */
   .approach {
     display: grid;
     align-items: center;
@@ -369,7 +397,7 @@ p { text-wrap: pretty; }
   .panel > .button { margin-top: clamp(1rem, 3vh, 2rem); }
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 47rem) {
   /* Logo above the menu, flags in the corner, so all stay readable */
   :root { --header-h: 7.25rem; }
   .site-header { flex-direction: column; justify-content: center; gap: .4rem; }
@@ -391,4 +419,5 @@ p { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .topics a:hover, .topics a:focus-visible { transform: translateY(-3px); }
 }
