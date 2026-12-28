@@ -347,24 +347,26 @@ p { text-wrap: pretty; }
 
 .copy .aim { font: italic 500 clamp(1.35rem, 2vw, 1.65rem)/1.35 var(--serif); }
 
-.about-training { background: var(--olive); color: var(--cream); }
+.about-training {
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--olive);
+  color: var(--cream);
+}
 .about-training .wrap { text-align: center; }
-.diploma { margin-top: clamp(2rem, 3.5vw, 2.75rem); font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--serif); }
-.diploma strong {
-  display: block;
-  margin-bottom: .3rem;
-  font-weight: 500;
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  line-height: 1.1;
+.diploma {
+  margin-top: 1.25rem;
+  font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.3 var(--serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
 }
-.school { margin-top: .75rem; }
+.school { margin-top: .35rem; }
 .supported {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
+  margin-top: 2rem;
+  padding-top: 2rem;
   border-top: 1px solid rgb(247 241 229 / .25);
-  font: italic 500 clamp(1.2rem, 1.7vw, 1.4rem)/1.35 var(--serif);
+  text-wrap: balance;
 }
-.organisations { margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.organisations { margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .organisations li {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
@@ -374,7 +376,7 @@ p { text-wrap: pretty; }
   text-align: left;
 }
 .organisations li + li { border-top: 1px solid rgb(247 241 229 / .15); }
-.organisations strong { color: #cdb3de; font: 500 1.75rem/1 var(--serif); letter-spacing: .04em; }
+.organisations strong { color: #cdb3de; font: 500 1.5rem/1 var(--serif); }
 .organisations span { display: block; font-size: .9375rem; line-height: 1.45; }
 
 .about-approach { background: var(--ivory); }
@@ -462,10 +464,10 @@ p { text-wrap: pretty; }
   /* Photo on the right; it stays above the text on small screens */
   .portrait-grid { grid-template-columns: 1fr minmax(0, 27rem); }
   .portrait { order: 1; }
-  .organisations { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 2.25rem; }
+  .organisations { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 1.75rem; }
   .organisations li { display: block; padding: .25rem 1rem; text-align: center; }
   .organisations li + li { border-top: 0; border-left: 1px solid rgb(247 241 229 / .25); }
-  .organisations strong { display: block; margin-bottom: .75rem; font-size: 2.25rem; }
+  .organisations strong { display: block; margin-bottom: .6rem; font-size: 1.75rem; }
 
   /* Photo full width, panel laid over it on the left.
      Sized so the whole panel, button included, fits below the menu. */
