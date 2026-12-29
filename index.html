@@ -215,16 +215,16 @@
           <img class="photo" src="assets/Image3.jpg" width="640" height="427" loading="lazy" decoding="async"
                alt="Sunlight shining through the branches and silvery leaves of an old olive tree">
         </div>
-        <h3>You may wish to work on:</h3>
+        <h3>You may wish to work on :</h3>
         <ul class="topics">
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-calm"/></svg>Managing everyday stress and anxiety</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sunrise"/></svg>Building confidence and self-esteem</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-storm"/></svg>Overcoming fears and phobias</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-unwind"/></svg>Changing unhelpful thinking patterns</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sprout"/></svg>Breaking unwanted habits and developing healthier ones</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-butterfly"/></svg>Navigating periods of change</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-heart"/></svg>Improving emotional awareness</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-moon"/></svg>Sleep difficulties</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-calm"/></svg>Managing everyday stress and anxiety</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sunrise"/></svg>Building confidence and self-esteem</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-storm"/></svg>Overcoming fears and phobias</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-unwind"/></svg>Changing unhelpful thinking patterns</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sprout"/></svg>Breaking unwanted habits and developing healthier ones</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-butterfly"/></svg>Navigating periods of change</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-heart"/></svg>Improving emotional awareness</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-moon"/></svg>Sleep difficulties</a></li>
         </ul>
         <p class="closing">Everyone's experience is different. The aim is to help you develop practical tools and healthier ways of responding to everyday challenges.</p>
       </div>
@@ -241,8 +241,7 @@
         <p>You are welcome to get in touch with any questions or to arrange an initial conversation.</p>
         <div class="invite">
           <p>Sometimes, the first step is simply reaching out.</p>
-          <!-- TODO: create contact.html (form page) -->
-          <a class="button" href="contact.html"><svg aria-hidden="true"><use href="assets/icons.svg#icon-mail"/></svg>Contact Me</a>
+          <button class="button" type="button" data-open-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#icon-mail"/></svg>Contact Me</button>
         </div>
       </div>
     </section>
@@ -254,5 +253,60 @@
     <p>HARMONIE – Cognitive Behavioural Hypnotherapy</p>
     <p class="copyright">© <span data-year>2027</span> Harmonie. All rights reserved.</p>
   </footer>
+
+  <!-- Contact window, opened by the "Contact Me" button -->
+  <dialog class="contact-window" id="contact-window" aria-labelledby="form-title">
+    <!-- TODO: replace the action below with the address given by the form service -->
+    <form action="[FORM ADDRESS TO ADD]" method="post"
+          data-sending="Sending…"
+          data-sent="Thank you, your message has been sent."
+          data-error="Sorry, your message could not be sent. Please try again in a moment."
+          data-offline="This form is not connected yet: your message has not been sent.">
+      <button class="close" type="button" aria-label="Close"></button>
+      <h2 id="form-title">Contact Me</h2>
+      <p>A few words are enough. I will reply to you by email.</p>
+      <div class="pair">
+        <div class="field">
+          <label for="form-first-name">First name</label>
+          <input id="form-first-name" name="first-name" autocomplete="given-name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="form-last-name">Last name</label>
+          <input id="form-last-name" name="last-name" autocomplete="family-name" maxlength="60" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="form-email">Email</label>
+        <input id="form-email" name="email" type="email" autocomplete="email" maxlength="200" required
+               pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" data-invalid="Please enter a full email address, for example name@gmail.com" aria-describedby="form-email-error">
+        <p class="error" id="form-email-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="form-topic">What would you like to work on?</label>
+        <select id="form-topic" name="topic" required>
+          <option value="">Choose a topic</option>
+          <option>Managing everyday stress and anxiety</option>
+          <option>Building confidence and self-esteem</option>
+          <option>Overcoming fears and phobias</option>
+          <option>Changing unhelpful thinking patterns</option>
+          <option>Breaking unwanted habits and developing healthier ones</option>
+          <option>Navigating periods of change</option>
+          <option>Improving emotional awareness</option>
+          <option>Sleep difficulties</option>
+          <option>Something else / I am not sure yet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="form-message">Tell me more in a few lines</label>
+        <textarea id="form-message" name="message" rows="3" maxlength="500" aria-describedby="form-limit" required></textarea>
+        <p class="limit"><span id="form-limit">500 characters maximum</span> <span class="count" aria-hidden="true">0 / 500</span></p>
+      </div>
+      <div class="send">
+        <p class="note">Your details are only used to reply to you.</p>
+        <button class="button" type="submit">Send</button>
+      </div>
+      <p class="status" role="status"></p>
+    </form>
+  </dialog>
 </body>
 </html>

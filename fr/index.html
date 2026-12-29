@@ -217,14 +217,14 @@
         </div>
         <h3>Vous souhaitez travailler sur :</h3>
         <ul class="topics">
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-calm"/></svg>La gestion du stress et de l'anxiété au quotidien</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-sunrise"/></svg>La confiance en soi et l'estime de soi</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-storm"/></svg>Les peurs et les phobies</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-unwind"/></svg>Les schémas de pensée qui vous freinent</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-sprout"/></svg>Les habitudes à abandonner et celles, plus saines, à adopter</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-butterfly"/></svg>Les périodes de changement</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-heart"/></svg>Une meilleure conscience de vos émotions</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-moon"/></svg>Les difficultés de sommeil</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-calm"/></svg>La gestion du stress et de l'anxiété au quotidien</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-sunrise"/></svg>La confiance en soi et l'estime de soi</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-storm"/></svg>Les peurs et les phobies</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-unwind"/></svg>Les schémas de pensée qui vous freinent</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-sprout"/></svg>Les habitudes à abandonner et celles, plus saines, à adopter</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-butterfly"/></svg>Les périodes de changement</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-heart"/></svg>Une meilleure conscience de vos émotions</a></li>
+          <li><a href="#contact" aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-moon"/></svg>Les difficultés de sommeil</a></li>
         </ul>
         <p class="closing">Chaque expérience est différente. L'objectif est de vous aider à développer des outils concrets et des façons plus saines de répondre aux défis du quotidien.</p>
       </div>
@@ -241,8 +241,7 @@
         <p>N'hésitez pas à me contacter pour toute question ou pour convenir d'un premier échange.</p>
         <div class="invite">
           <p>Parfois, le premier pas consiste simplement à prendre contact.</p>
-          <!-- TODO: create contact.html (form page) -->
-          <a class="button" href="contact.html"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-mail"/></svg>Me contacter</a>
+          <button class="button" type="button" data-open-contact aria-haspopup="dialog"><svg aria-hidden="true"><use href="../assets/icons.svg#icon-mail"/></svg>Me contacter</button>
         </div>
       </div>
     </section>
@@ -254,5 +253,60 @@
     <p>HARMONIE – Hypnothérapie Cognitive et Comportementale</p>
     <p class="copyright">© <span data-year>2027</span> Harmonie. Tous droits réservés.</p>
   </footer>
+
+  <!-- Contact window, opened by the "Me contacter" button -->
+  <dialog class="contact-window" id="contact-window" aria-labelledby="form-title">
+    <!-- TODO: replace the action below with the address given by the form service -->
+    <form action="[FORM ADDRESS TO ADD]" method="post"
+          data-sending="Envoi en cours…"
+          data-sent="Merci, votre message a bien été envoyé."
+          data-error="Désolé, votre message n'a pas pu être envoyé. Réessayez dans un instant."
+          data-offline="Ce formulaire n'est pas encore relié : votre message n'a pas été envoyé.">
+      <button class="close" type="button" aria-label="Fermer"></button>
+      <h2 id="form-title">Me contacter</h2>
+      <p>Quelques mots suffisent. Je vous répondrai par e-mail.</p>
+      <div class="pair">
+        <div class="field">
+          <label for="form-last-name">Nom</label>
+          <input id="form-last-name" name="last-name" autocomplete="family-name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="form-first-name">Prénom</label>
+          <input id="form-first-name" name="first-name" autocomplete="given-name" maxlength="60" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="form-email">E-mail</label>
+        <input id="form-email" name="email" type="email" autocomplete="email" maxlength="200" required
+               pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" data-invalid="Indiquez une adresse e-mail complète, par exemple nom@gmail.com" aria-describedby="form-email-error">
+        <p class="error" id="form-email-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="form-topic">Sur quoi souhaitez-vous travailler ?</label>
+        <select id="form-topic" name="topic" required>
+          <option value="">Choisissez un thème</option>
+          <option>La gestion du stress et de l'anxiété au quotidien</option>
+          <option>La confiance en soi et l'estime de soi</option>
+          <option>Les peurs et les phobies</option>
+          <option>Les schémas de pensée qui vous freinent</option>
+          <option>Les habitudes à abandonner et celles, plus saines, à adopter</option>
+          <option>Les périodes de changement</option>
+          <option>Une meilleure conscience de vos émotions</option>
+          <option>Les difficultés de sommeil</option>
+          <option>Autre chose / je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="form-message">Expliquez-moi en quelques lignes</label>
+        <textarea id="form-message" name="message" rows="3" maxlength="500" aria-describedby="form-limit" required></textarea>
+        <p class="limit"><span id="form-limit">500 caractères maximum</span> <span class="count" aria-hidden="true">0 / 500</span></p>
+      </div>
+      <div class="send">
+        <p class="note">Vos informations servent uniquement à vous répondre.</p>
+        <button class="button" type="submit">Envoyer</button>
+      </div>
+      <p class="status" role="status"></p>
+    </form>
+  </dialog>
 </body>
 </html>
