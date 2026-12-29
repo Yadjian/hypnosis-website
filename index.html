@@ -80,44 +80,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Drawings defined once, reused with <use> -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="logo" viewBox="40 25 1440 450">
-      <g fill="#7f876f">
-        <path d="M50 382C110 345 180 330 290 332C420 338 520 410 630 406C680 430 740 438 790 432C830 427 860 412 905 400C850 430 790 463 690 463C540 460 430 350 230 347C160 345 110 360 50 382Z"/>
-        <path d="M885 410C960 360 1050 308 1190 308C1310 308 1400 345 1462 382C1380 350 1290 345 1210 350C1100 360 1020 425 885 420Z"/>
-        <path fill="#b3b79f" d="M380 315C480 315 560 350 634 405L610 410C540 365 470 325 380 315Z"/>
-        <path fill="#b3b79f" d="M925 402C1000 385 1060 345 1130 332C1070 355 1010 398 925 402Z"/>
-      </g>
-      <g fill="#ae8bc1">
-        <path d="M773 38C715 90 678 160 678 235C678 310 715 365 757 393C722 350 700 300 700 235C700 175 730 125 773 82C816 125 846 175 846 235C846 300 836 350 800 393C831 365 868 310 868 235C868 160 831 90 773 38Z"/>
-        <path d="M525 133C515 290 600 400 745 393C640 378 552 300 556 165C650 170 735 220 767 342C765 215 660 125 525 133Z"/>
-        <path d="M1021 133C1031 290 946 400 801 393C906 378 994 300 990 165C896 170 811 220 779 342C781 215 886 125 1021 133Z"/>
-      </g>
-    </symbol>
-    <symbol id="lotus" viewBox="0 0 120 64">
-      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M60 4c12 15 14 38 0 54C46 42 48 19 60 4Z"/>
-        <path d="M71 21c5-5 10-7 16-8 3 20-6 38-27 45"/>
-        <path d="M49 21c-5-5-10-7-16-8-3 20 6 38 27 45"/>
-        <path d="M88 31c6-2 11-2 16-1-5 17-21 28-44 28"/>
-        <path d="M32 31c-6-2-11-2-16-1 5 17 21 28 44 28"/>
-      </g>
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5zM3 6.5l9 7 9-7"/></symbol>
-    <symbol id="icon-calm" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 18c3-9 6-9 9 0s6 9 9 0 5-6 8-2 6 2 12 2M6 33c6-4 12-4 18 0s12 4 18 0"/></symbol>
-    <symbol id="icon-sunrise" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 36h36M13 36a11 11 0 0 1 22 0M24 12v7M8.5 20l4.5 4.5M39.5 20l-4.5 4.5"/></symbol>
-    <symbol id="icon-storm" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 31a8 8 0 0 1-1-16 11 11 0 0 1 21-2 9 9 0 0 1 1 18M25 23l-6 9h8l-5 9"/></symbol>
-    <symbol id="icon-unwind" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 24a3 3 0 0 1 6 0a7 7 0 0 1-14 0a11 11 0 0 1 22 0c0 9-7 14-16 14H6"/></symbol>
-    <symbol id="icon-sprout" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 42V22M24 29c0-9-6-14-16-14 0 9 6 14 16 14zM24 22c0-8 5-13 15-13 0 8-5 13-15 13z"/></symbol>
-    <symbol id="icon-butterfly" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 16v20M24 21C20 8 7 8 7 15c0 7 9 10 17 9M24 21c4-13 17-13 17-6 0 7-9 10-17 9M24 25c-8 0-13 5-10 11 3 4 9 0 10-6M24 25c8 0 13 5 10 11-3 4-9 0-10-6M24 16l-4-6M24 16l4-6"/></symbol>
-    <symbol id="icon-heart" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M24 41C10 31 6 25 6 18a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 7-4 13-18 23z"/></symbol>
-    <symbol id="icon-moon" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M39 29A16 16 0 1 1 20 9a13 13 0 0 0 19 20zM35 8v8M31 12h8"/></symbol>
-  </svg>
-
   <header class="site-header">
     <a class="mark" href="#top" aria-label="Harmonie, home">
-      <svg class="logo" viewBox="40 25 1440 450" aria-hidden="true"><use href="#logo"/></svg>
+      <svg class="logo" viewBox="40 25 1440 450" aria-hidden="true"><use href="assets/icons.svg#logo"/></svg>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -130,20 +95,10 @@
     </nav>
     <div class="languages" role="group" aria-label="Language">
       <a href="index.html" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">
-        <svg viewBox="0 0 60 40" aria-hidden="true">
-          <path fill="#012169" d="M0 0h60v40H0z"/>
-          <path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/>
-          <path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/>
-          <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
-          <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>
-        </svg>
+        <svg aria-hidden="true"><use href="assets/icons.svg#flag-en"/></svg>
       </a>
       <a href="fr/index.html" lang="fr" hreflang="fr" aria-label="Français" title="Français">
-        <svg viewBox="0 0 60 40" aria-hidden="true">
-          <path fill="#fff" d="M0 0h60v40H0z"/>
-          <path fill="#0055a4" d="M0 0h20v40H0z"/>
-          <path fill="#ef4135" d="M40 0h20v40H40z"/>
-        </svg>
+        <svg aria-hidden="true"><use href="assets/icons.svg#flag-fr"/></svg>
       </a>
     </div>
   </header>
@@ -158,7 +113,7 @@
         <h1 id="hero-title">
           <span class="brand">HARMONIE</span>
           <span class="visually-hidden">–</span>
-          <span class="rule" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></span>
+          <span class="rule" aria-hidden="true"><svg class="lotus"><use href="assets/icons.svg#lotus"/></svg></span>
           <span class="discipline">Cognitive Behavioural Hypnotherapy</span>
         </h1>
         <p class="tagline">Victoria Spencer</p>
@@ -170,7 +125,7 @@
         <div class="welcome-card">
           <h2 id="welcome-title">Welcome to Harmonie</h2>
           <p class="lead">Find your balance. Create positive change.</p>
-          <div class="rule" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div>
+          <div class="rule" aria-hidden="true"><svg class="lotus"><use href="assets/icons.svg#lotus"/></svg></div>
           <p class="motto"><span>A calmer mind.</span> <span>A more balanced life.</span> <span>A positive way forward.</span></p>
         </div>
         <div class="copy">
@@ -262,14 +217,14 @@
         </div>
         <h3>You may wish to work on:</h3>
         <ul class="topics">
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-calm"/></svg>Managing everyday stress and anxiety</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-sunrise"/></svg>Building confidence and self-esteem</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-storm"/></svg>Overcoming fears and phobias</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-unwind"/></svg>Changing unhelpful thinking patterns</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-sprout"/></svg>Breaking unwanted habits and developing healthier ones</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-butterfly"/></svg>Navigating periods of change</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-heart"/></svg>Improving emotional awareness</a></li>
-          <li><a href="#contact"><svg aria-hidden="true"><use href="#icon-moon"/></svg>Sleep difficulties</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-calm"/></svg>Managing everyday stress and anxiety</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sunrise"/></svg>Building confidence and self-esteem</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-storm"/></svg>Overcoming fears and phobias</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-unwind"/></svg>Changing unhelpful thinking patterns</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-sprout"/></svg>Breaking unwanted habits and developing healthier ones</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-butterfly"/></svg>Navigating periods of change</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-heart"/></svg>Improving emotional awareness</a></li>
+          <li><a href="#contact"><svg aria-hidden="true"><use href="assets/icons.svg#icon-moon"/></svg>Sleep difficulties</a></li>
         </ul>
         <p class="closing">Everyone's experience is different. The aim is to help you develop practical tools and healthier ways of responding to everyday challenges.</p>
       </div>
@@ -287,7 +242,7 @@
         <div class="invite">
           <p>Sometimes, the first step is simply reaching out.</p>
           <!-- TODO: create contact.html (form page) -->
-          <a class="button" href="contact.html"><svg aria-hidden="true"><use href="#icon-mail"/></svg>Contact Me</a>
+          <a class="button" href="contact.html"><svg aria-hidden="true"><use href="assets/icons.svg#icon-mail"/></svg>Contact Me</a>
         </div>
       </div>
     </section>
@@ -295,7 +250,7 @@
   </main>
 
   <footer class="site-footer">
-    <svg class="logo" viewBox="40 25 1440 450" aria-hidden="true"><use href="#logo"/></svg>
+    <svg class="logo" viewBox="40 25 1440 450" aria-hidden="true"><use href="assets/icons.svg#logo"/></svg>
     <p>HARMONIE – Cognitive Behavioural Hypnotherapy</p>
     <p class="copyright">© <span data-year>2027</span> Harmonie. All rights reserved.</p>
   </footer>
