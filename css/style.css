@@ -385,15 +385,16 @@ p { text-wrap: pretty; }
 .about-approach { background: var(--ivory); }
 
 /* ---------- Contact ---------- */
+.contact { --photo-h: clamp(18rem, 70vw, 30rem); }
 .contact-photo {
   width: 100%;
-  height: clamp(18rem, 70vw, 30rem);
+  height: var(--photo-h);
   object-fit: cover;
   object-position: 50% 85%;
 }
 .panel {
   position: relative;
-  margin: -3.5rem var(--gutter) var(--gutter);
+  margin: calc(-.45 * var(--photo-h)) var(--gutter) var(--gutter); /* laid over the lower part of the photo */
   padding: clamp(1.75rem, 4vw, 3.25rem);
   background: var(--cream);
   border-radius: 4px;
@@ -565,6 +566,13 @@ html:has(.contact-window[open]) { overflow: hidden; }
   .panel > * + * { margin-top: clamp(.6rem, 1.8vh, 1.15rem); }
 }
 
+/* Very large screens: everything grows together (all sizes are in rem), from 100%
+   at 1800px wide to 125% at 2560px. The vh limit keeps sections on screen when
+   the window is wide but not tall. */
+@media (min-width: 1800px) {
+  html { font-size: min(125%, 40.8% + .526vw, max(100%, 1.7vh)); }
+}
+
 @media (max-width: 47rem) {
   /* Logo above the menu, flags in the corner, so all stay readable */
   :root { --header-h: 7.25rem; }
@@ -573,6 +581,17 @@ html:has(.contact-window[open]) { overflow: hidden; }
   .logo { width: 9.5rem; }
   .languages { position: absolute; top: .6rem; right: var(--gutter); }
   .languages svg { width: 1.4rem; height: .93rem; }
+
+  /* Tighter contact panel, so its title and button fit on screen together */
+  .panel { padding: 1.5rem 1.25rem; }
+  .panel > * + * { margin-top: .7rem; }
+  .panel > p { font-size: 1rem; line-height: 1.5; }
+  .panel > .invite { margin-top: .9rem; padding-top: .9rem; row-gap: .75rem; }
+}
+
+@media (max-width: 35.99rem) {
+  .invite p { text-align: center; }
+  .invite .button { flex: 1 1 100%; justify-content: center; } /* full width, like the form's button */
 }
 
 @media (max-width: 23rem) {

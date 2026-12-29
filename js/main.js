@@ -50,6 +50,18 @@ document.querySelectorAll('a[href^="#"]:not(.topics a)').forEach((link) => {
   });
 });
 
+// Contact link: on small screens, goes further down than the top of the section to
+// show the contact button, but never so far that the title is hidden.
+document.querySelector('.site-header a[href="#contact"]').addEventListener('click', (event) => {
+  event.preventDefault();
+  const headerHeight = document.querySelector('.site-header').offsetHeight;
+  const sectionTop = document.querySelector('#contact').getBoundingClientRect().top - headerHeight;
+  const buttonBottom = document.querySelector('[data-open-contact]').getBoundingClientRect().bottom + 16;
+  const titleTop = document.querySelector('#contact-title').getBoundingClientRect().top - headerHeight - 14;
+  window.scrollBy({ top: Math.min(titleTop, Math.max(sectionTop, buttonBottom - window.innerHeight)) });
+  history.pushState(null, '', '#contact');
+});
+
 let queued = false;
 function onScroll() {
   if (travelling) {
