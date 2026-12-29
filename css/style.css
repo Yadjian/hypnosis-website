@@ -603,6 +603,13 @@ html:has(.contact-window[open]) { overflow: hidden; }
   :lang(fr) .discipline { font-size: .95rem; }
 }
 
+/* Soft appearance on scroll; js/main.js sets the classes (none without JavaScript) */
+.waiting { opacity: 0; }
+.appear { animation: appear .8s ease-out var(--delay, 0s) backwards; }
+.panel.appear { animation-name: fade; } /* no movement: the menu measures its position */
+@keyframes appear { from { opacity: 0; translate: 0 18px; } }
+@keyframes fade { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .topics a:hover, .topics a:focus-visible { transform: translateY(-3px); }

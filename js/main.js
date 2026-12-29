@@ -173,3 +173,34 @@ form.addEventListener('submit', async (event) => {
   sendButton.disabled = false;
   formStatus.scrollIntoView({ block: 'nearest' });
 });
+
+// Soft appearance on scroll: texts, photos and cards fade in once, when first reached.
+// The top photo and title are left out, so the page shows at once.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const blocks = document.querySelectorAll(`
+    .welcome-card, .welcome .copy, .understanding h2, .split > *,
+    .about-intro .copy, .portrait, .about-training .wrap,
+    .help h3, .topics li, .closing, .panel`);
+
+  const watcher = new IntersectionObserver((entries) => {
+    let card = 0;
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      const passed = boundingClientRect.bottom < 0; // already scrolled past: no effect
+      if (!isIntersecting && !passed) return;
+      watcher.unobserve(target);
+      target.classList.remove('waiting');
+      if (passed) return;
+      if (target.matches('.topics li')) {
+        target.style.setProperty('--delay', `${card * 0.07}s`); // cards one after the other
+        card += 1;
+      }
+      target.classList.add('appear');
+    });
+  }, { rootMargin: '0px 0px -25% 0px' }); // starts a quarter of the screen up, where it can be seen
+
+  blocks.forEach((block) => {
+    if (block.getBoundingClientRect().top < window.innerHeight) return; // visible from the start
+    block.classList.add('waiting');
+    watcher.observe(block);
+  });
+}
